@@ -1,0 +1,70 @@
+* {
+  font-family: "xos4 Terminus", monospace;
+  font-size: 14px;
+  min-height: 0;
+  border: none;
+  border-radius: 3px;
+}
+
+window#waybar {
+  background: rgba(0, 0, 0, 0.90);
+  color: #f0e9ea;
+  border-bottom: 1px solid #ff3448;
+}
+
+#workspaces,
+#custom-brand,
+#window,
+#clock,
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#battery,
+#custom-music,
+#tray {
+  margin: 3px 2px;
+  padding: 5px 9px;
+  background: rgba(18, 4, 7, 0.88);
+  color: #d8cdd0;
+  border: 1px solid rgba(100, 14, 27, 0.65);
+}
+
+#workspaces { padding: 0 5px; }
+#custom-brand {
+  color: #ff4658;
+  font-weight: bold;
+  padding: 0 6px;
+}
+#workspaces button {
+  padding: 0 9px;
+  color: #a89498;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+#workspaces button.active {
+  color: #ff5264;
+  border-bottom-color: #ff3448;
+}
+#workspaces button.urgent,
+#battery.warning,
+#battery.critical { color: #ff3448; }
+#workspaces button:hover,
+#custom-brand:hover,
+#clock:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#pulseaudio:hover,
+#custom-music:hover,
+#battery:hover {
+  color: #fff1f2;
+  background: rgba(255, 52, 72, 0.22);
+  border-color: rgba(255, 70, 88, 0.85);
+}
+#window { color: #c9b8bc; }
+#clock { color: #ff5264; }
+#cpu, #memory, #network, #pulseaudio, #battery { color: #e0d3d6; }
+#custom-music.playing { color: #ff5264; }
+#custom-music.paused { color: #a89498; }
+#tray { padding-right: 5px; }

@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+import json
+import html
+import subprocess
+import time
+
+
+def playerctl(*args):
+    return subprocess.run(
+        ["playerctl", *args], capture_output=True, text=True, timeout=0.8
+    )
+
+
+try:
+    players = playerctl("-l").stdout.splitlines()
+    active = next(
+        (p for p in players if playerctl("-p", p, "status").stdout.strip() == "Playing"),
+        players[0] if players else None,
+    )
+    if not active:
+        print(json.dumps({"text": "", "class": "stopped", "tooltip": "No music playing"}))
+        raise SystemExit
+
+    status = playerctl("-p", active, "status").stdout.strip()
+    metadata = playerctl(
+        "-p", active, "metadata", "--format", "{{artist}} — {{title}}"
+    ).stdout.strip()
+    if not metadata:
+        metadata = active
+
+    if status == "Playing":
+        bars = ("▂▄▆█", "▄▆█▂", "▆█▂▄", "█▂▄▆")
+        equalizer = bars[int(time.time() * 2) % len(bars)]
+        label = f"♫ {equalizer}  {metadata}"
+        css_class = "playing"
+    else:
+        label = f"Ⅱ  {metadata}"
+        css_class = "paused"
+
+    print(json.dumps({
+        "text": html.escape(label, quote=False),
+        "class": css_class,
+        "tooltip": html.escape(f"{metadata}\n{status}", quote=False),
+    }))
+except (FileNotFoundError, subprocess.TimeoutExpired):
+    print(json.dumps({"text": "", "class": "stopped", "tooltip": "Music controls unavailable"}))

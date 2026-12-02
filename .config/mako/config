@@ -1,0 +1,16 @@
+font=xos4 Terminus 9
+anchor=top-center
+background-color=#15141b
+text-color=#edecee
+border-color=#ff6767
+progress-color=over #ff6767
+border-size=2
+border-radius=3
+width=340
+height=120
+padding=8
+margin=4
+outer-margin=6
+max-icon-size=40
+default-timeout=5000
+ignore-timeout=1

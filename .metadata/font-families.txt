@@ -1,0 +1,73 @@
+Adwaita Mono
+Adwaita Sans
+Akaash
+AkrutiMal1
+AkrutiMal2
+AkrutiTml1
+AkrutiTml2
+Arabic Newspaper
+DejaVu Math TeX Gyre
+DejaVu Sans
+DejaVu Sans Mono
+DejaVu Sans,DejaVu Sans Condensed
+DejaVu Sans,DejaVu Sans Light
+DejaVu Serif
+DejaVu Serif,DejaVu Serif Condensed
+East Syriac Adiabene
+East Syriac Ctesiphon
+Estrangelo Antioch
+Estrangelo Edessa
+Estrangelo Midyat
+Estrangelo Nisibin
+Estrangelo Nisibin Outline
+Estrangelo Quenneshrin
+Estrangelo Talada
+Estrangelo TurAbdin
+Gargi\-1.2b,Gargi,edio,smita
+Geist
+Geist Mono
+Goha\-Tibeb Zemen
+GurbaniBoliLite
+Liberation Mono
+Liberation Sans
+Liberation Serif
+Likhan
+MUTT ClearlyU Alternate Glyphs Wide
+MUTT ClearlyU PUA
+MUTT ClearlyU Wide
+MalOtf
+Misc Fixed
+Misc Fixed Wide
+Mukti Narrow,à¦®à§à¦•à§à¦¤à¦¿
+Mukti Narrow,à¦®à§à¦•à§à¦¤à¦¿,Mukti Narrow Bold
+Mukti Narrow,মুক্তি  পাতনা,Mukti Narrow Bold
+Pothana2000
+Sagar
+Sampige
+Schumacher Clean
+Schumacher Clean Wide
+Serto Batnan
+Serto Jerusalem
+Serto Jerusalem Outline
+Serto Kharput
+Serto Malankara
+Serto Mardin
+Serto Urhoy
+Sony Fixed
+TAMu_Kadambri
+TAMu_Kalyani
+TAMu_Maduram
+TSCu_Comic
+TSCu_Paranar
+TSCu_Times
+Terminus
+Terminus (TTF)
+cursor.pcf
+deccurs.pcf
+decsess.pcf
+lucide
+malayalam
+micro.pcf
+orya
+padmaa,padmmaa
+xos4 Terminus

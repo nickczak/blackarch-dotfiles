@@ -1,0 +1,62 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 48,
+  "spacing": 5,
+  "modules-left": ["custom/brand", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["custom/music", "cpu", "memory", "network", "pulseaudio", "battery", "tray"],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "persistent-workspaces": {"*": 5}
+  },
+  "custom/brand": {
+    "format": "BlackArch",
+    "exec": "printf 'BlackArch'",
+    "interval": "once",
+    "tooltip": false
+  },
+  "custom/music": {
+    "exec": "/home/martini/.local/bin/waybar-music",
+    "return-type": "json",
+    "format": "{text}",
+    "interval": 1,
+    "max-length": 38,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl next",
+    "tooltip": true
+  },
+  "hyprland/window": {
+    "format": "{title}",
+    "max-length": 42,
+    "separate-outputs": true
+  },
+  "clock": {
+    "format": "{:%a %b %d  %H:%M}",
+    "tooltip-format": "{:%A, %B %d, %Y}\nWeek %V"
+  },
+  "cpu": {"format": "CPU {usage}%", "interval": 5},
+  "memory": {"format": "RAM {percentage}%", "interval": 10},
+  "network": {
+    "format-wifi": "NET {essid}",
+    "format-ethernet": "NET wired",
+    "format-disconnected": "NET down",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+  },
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": "VOL mute",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+",
+    "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
+  },
+  "battery": {
+    "format": "BAT {capacity}%",
+    "format-charging": "BAT +{capacity}%",
+    "format-full": "BAT full",
+    "states": {"warning": 25, "critical": 10}
+  },
+  "tray": {"spacing": 6}
+}
