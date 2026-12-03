@@ -25,7 +25,7 @@ config immediately.
 | `.config/gtk-3.0/`, `.config/gtk-4.0/`, `.config/environment.d/` | GTK settings and dark-mode env |
 | `.zshrc`, `.bashrc` | shells: prompt, history, completion, aliases |
 | `.Xresources`, `.Xdefaults` | urxvt resources |
-| `.fehbg` | X11 wallpaper command |
+| `.fehbg` | X11 wallpaper command, autostarted by i3 |
 | `.local/bin/waybar-music` | waybar "now playing" module (playerctl) |
 | `.local/share/backgrounds/blackarch-arch-blood-moon.png` | wallpaper |
 | `.metadata/` | snapshot of the source machine: pacman packages, font families, xrandr |
@@ -97,10 +97,12 @@ commented `DejaVu Sans Mono` alternatives.
 - `waybar/config.jsonc` is Hyprland-specific (`hyprland/workspaces`,
   `hyprland/window`); the i3 session uses the i3bar + i3status bar configured in
   the i3 config instead.
-- The i3 config has no `exec` autostart lines apart from the `i3-config-wizard`
-  line at the bottom, which exits because `~/.config/i3/config` now exists. So X11
-  comes up without a wallpaper or notification daemon: run `~/.fehbg` per session
-  and start `mako` yourself, or add `exec --no-startup-id` lines to the config.
+- The i3 config autostarts `~/.fehbg`, which sets the wallpaper via
+  `feh --bg-scale`; it currently points at
+  `/usr/share/blackarch/wallpaper.png` rather than the wallpaper in this repo.
+  The `i3-config-wizard` line at the bottom exits because `~/.config/i3/config`
+  exists. No notification daemon is started under X11 — `mako` is only part of
+  the Hyprland autostart — so start it yourself or add a matching `exec` line.
 - `~/.local/bin/waybar-music` is a Python 3 script that shells out to
   `playerctl`.
 - `.metadata/` records the machine the files were captured from

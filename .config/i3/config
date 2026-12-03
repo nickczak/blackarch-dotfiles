@@ -261,6 +261,15 @@ mode "resize" {
 
 bindsym $modkey+r mode "resize"
 
+######################################################################
+# autostart
+#
+# Set the wallpaper. ~/.fehbg is written by feh (feh --bg-scale <image>),
+# so re-running feh with the image you want also updates it.
+######################################################################
+
+exec --no-startup-id ~/.fehbg
+
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
 bar {
