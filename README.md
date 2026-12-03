@@ -7,6 +7,16 @@ waybar, rofi, mako, kitty and the starship prompt.
 Every file is symlinked into `$HOME`, so editing a file here changes the live
 config immediately.
 
+## Screenshot
+
+![The Hyprland session: waybar, kitty running fastfetch and the blood-moon
+wallpaper](docs/rice.png)
+
+Captured from the live Hyprland session at 1920×1080 (the file here is scaled
+to 1280px wide): waybar on top, four-pixel gaps, kitty in `xos4 Terminus` and
+the wallpaper from `.local/share/backgrounds/`. The X11 session uses the same
+wallpaper and font.
+
 ## Contents
 
 | Path | What it is |
@@ -25,10 +35,11 @@ config immediately.
 | `.config/gtk-3.0/`, `.config/gtk-4.0/`, `.config/environment.d/` | GTK settings and dark-mode env |
 | `.zshrc`, `.bashrc` | shells: prompt, history, completion, aliases |
 | `.Xresources`, `.Xdefaults` | urxvt resources |
-| `.fehbg` | X11 wallpaper command, autostarted by i3 |
+| `.fehbg` | X11 wallpaper command (repo wallpaper), autostarted by i3 |
 | `.local/bin/waybar-music` | waybar "now playing" module (playerctl) |
 | `.local/share/backgrounds/blackarch-arch-blood-moon.png` | wallpaper |
 | `.metadata/` | snapshot of the source machine: pacman packages, font families, xrandr |
+| `docs/rice.png` | the screenshot at the top |
 
 ## Install
 
@@ -150,11 +161,11 @@ commented `DejaVu Sans Mono` alternatives.
 - `waybar/config.jsonc` is Hyprland-specific (`hyprland/workspaces`,
   `hyprland/window`); the i3 session uses the i3bar + i3status bar configured in
   the i3 config instead.
-- The i3 config autostarts `~/.fehbg`, which sets the wallpaper via
-  `feh --bg-scale`; it currently points at
-  `/usr/share/blackarch/wallpaper.png` rather than the wallpaper in this repo.
-  (The system `xinitrc` uses `/usr/share/blackarch/wallpaper.jpg`, the same
-  image under a second name.) The `i3-config-wizard` line at the bottom exits
+- The i3 config autostarts `~/.fehbg`, which runs
+  `feh --bg-scale "$HOME/.local/share/backgrounds/blackarch-arch-blood-moon.png"`
+  — the same wallpaper the Hyprland side uses, so both sessions share one.
+  (BlackArch's system `xinitrc` sets its own stock wallpaper, but it is skipped
+  when `~/.xinitrc` exists.) The `i3-config-wizard` line at the bottom exits
   because `~/.config/i3/config` exists.
 - No notifications under X11: `mako` is a Wayland-only daemon (it is part of the
   Hyprland autostart) and the package set has no X11 daemon such as `dunst`.
