@@ -101,8 +101,15 @@ commented `DejaVu Sans Mono` alternatives.
   `feh --bg-scale`; it currently points at
   `/usr/share/blackarch/wallpaper.png` rather than the wallpaper in this repo.
   The `i3-config-wizard` line at the bottom exits because `~/.config/i3/config`
-  exists. No notification daemon is started under X11 — `mako` is only part of
-  the Hyprland autostart — so start it yourself or add a matching `exec` line.
+  exists.
+- No notifications under X11: `mako` is a Wayland-only daemon (it is part of the
+  Hyprland autostart) and the package set has no X11 daemon such as `dunst`.
+  Install `dunst` and add `exec --no-startup-id dunst` to the i3 config if you
+  want them. There is likewise no polkit authentication agent installed (only the
+  `polkit` framework), so GUI password prompts have nothing to talk to.
+- There is no compositor in the package set (no `picom`), so X11 has no shadows,
+  blur or window transparency; kitty's `background_opacity 0.78` is drawn by kitty
+  itself and works without one.
 - `~/.local/bin/waybar-music` is a Python 3 script that shells out to
   `playerctl`.
 - `.metadata/` records the machine the files were captured from
