@@ -32,9 +32,19 @@ config immediately.
 
 ## Install
 
+An Arch-based system with `pacman`, and the packages from [Packages](#packages)
+installed first — the configs only call out to them, they install nothing.
+
+### 1. Clone
+
 ```bash
 git clone https://github.com/nickczak/blackarch-dotfiles.git
 cd blackarch-dotfiles
+```
+
+### 2. Link the files into `$HOME`
+
+```bash
 ./install.sh --dry-run   # show what would be linked
 ./install.sh             # link everything into $HOME
 ```
@@ -44,14 +54,49 @@ directories such as `~/.config` stay real directories and only the config files
 inside them become symlinks. Anything already in the way is moved to
 `~/.dotfiles-backup/<timestamp>/` before it is replaced, and re-running skips
 links that already point here. `.git`, `.gitignore`, `README.md` and the script
-itself are not linked.
+itself are not linked. After a `git pull` the links already point at the repo,
+so the script has nothing left to do.
 
-### Starting a session
+### 3. Refresh the font cache
 
-- **X11 / i3** — `startx`. `.xinitrc` execs i3, which reads
-  `~/.config/i3/config` automatically.
-- **Wayland / Hyprland** — choose the Hyprland session in SDDM.
-  `hyprland.lua` autostarts `set-wallpaper.sh`, `waybar` and `mako`.
+```bash
+fc-cache -fv
+fc-match "xos4 Terminus"   # must name a Terminus font, not the fallback
+```
+
+## Starting a session
+
+### X11: `startx`
+
+`startx` ships in `xorg-xinit` and has to run from a TTY, not from inside an
+existing graphical session (switch with `Ctrl+Alt+F2` first):
+
+```bash
+startx             # next free X display, usually :0
+startx -- :1       # force display :1
+startx -- vt2      # start on VT 2
+```
+
+What happens:
+
+1. `startx` calls `xinit`, which starts the X server.
+2. `xinit` runs `~/.xinitrc`, the symlink to this repo's `.xinitrc`; that file
+   is a shell script holding `exec i3` (it does not need to be executable).
+3. i3 reads `~/.config/i3/config`, applies the gaps and keybinds, starts i3bar
+   with i3status (`.i3status.conf`), and runs `~/.fehbg` to set the wallpaper.
+
+Without `~/.xinitrc`, `startx` falls back to `/etc/X11/xinit/xinitrc`, which
+launches xterm instead. The i3 config can be checked without starting X:
+
+```bash
+i3 -C -c ~/.config/i3/config
+```
+
+### Wayland: Hyprland
+
+Choose the Hyprland session in SDDM (or run `Hyprland` from a TTY).
+`hyprland.lua` autostarts `set-wallpaper.sh` — hyprpaper with the wallpaper in
+this repo — plus `waybar` and `mako`.
 
 ## Packages
 
