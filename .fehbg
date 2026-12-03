@@ -1,2 +1,3 @@
 #!/bin/sh
-feh --no-fehbg --bg-scale '/usr/share/blackarch/wallpaper.png' 
+feh --no-fehbg --bg-scale "$HOME/.local/share/backgrounds/blackarch-arch-blood-moon.png"
+
