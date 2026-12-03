@@ -85,8 +85,13 @@ What happens:
 3. i3 reads `~/.config/i3/config`, applies the gaps and keybinds, starts i3bar
    with i3status (`.i3status.conf`), and runs `~/.fehbg` to set the wallpaper.
 
-Without `~/.xinitrc`, `startx` falls back to `/etc/X11/xinit/xinitrc`, which
-launches xterm instead. The i3 config can be checked without starting X:
+`xinit` runs either `~/.xinitrc` or the system `/etc/X11/xinit/xinitrc`, never
+both. The BlackArch system file only merges X resources and sets
+`/usr/share/blackarch/wallpaper.jpg` — it starts no window manager — so the
+symlink is what gives you a session. The flip side is that it also replaces the
+`xrdb -merge ~/.Xresources` step, so add
+`xrdb -merge ~/.Xresources` before `exec i3` if you use urxvt. The i3 config
+can be checked without starting X:
 
 ```bash
 i3 -C -c ~/.config/i3/config
@@ -135,6 +140,9 @@ commented `DejaVu Sans Mono` alternatives.
 ## Notes
 
 - Gaps are built into i3 (4.22+), so `i3-gaps` is not needed.
+- `startx` runs only `~/.xinitrc`, so the BlackArch system `xinitrc` (X resource
+  merge, VirtualBox clients, its own wallpaper) is skipped. `.Xresources` is
+  therefore not loaded unless `xrdb -merge ~/.Xresources` is added to it.
 - The Hyprland side hardcodes `/home/martini/...`: the wallpaper path in
   `set-wallpaper.sh`, its autostart entry, and the screenshot bind that saves to
   `~/Pictures/screenshots`. Update those paths if your username differs.
@@ -145,8 +153,9 @@ commented `DejaVu Sans Mono` alternatives.
 - The i3 config autostarts `~/.fehbg`, which sets the wallpaper via
   `feh --bg-scale`; it currently points at
   `/usr/share/blackarch/wallpaper.png` rather than the wallpaper in this repo.
-  The `i3-config-wizard` line at the bottom exits because `~/.config/i3/config`
-  exists.
+  (The system `xinitrc` uses `/usr/share/blackarch/wallpaper.jpg`, the same
+  image under a second name.) The `i3-config-wizard` line at the bottom exits
+  because `~/.config/i3/config` exists.
 - No notifications under X11: `mako` is a Wayland-only daemon (it is part of the
   Hyprland autostart) and the package set has no X11 daemon such as `dunst`.
   Install `dunst` and add `exec --no-startup-id dunst` to the i3 config if you
