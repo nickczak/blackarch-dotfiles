@@ -1,0 +1,108 @@
+# BlackArch dotfiles
+
+Personal BlackArch rice: an **i3** (X11) session and a **Hyprland** (Wayland)
+session sharing one red-on-black theme, with the same look carried through
+waybar, rofi, mako, kitty and the starship prompt.
+
+Every file is symlinked into `$HOME`, so editing a file here changes the live
+config immediately.
+
+## Contents
+
+| Path | What it is |
+| --- | --- |
+| `.xinitrc` | `startx` entry point — runs i3 |
+| `.config/i3/config` | i3 config: gaps, keybinds, i3bar with i3status |
+| `.i3status.conf` | i3status bar modules |
+| `.config/hypr/hyprland.lua` | Hyprland config (Lua API) |
+| `.config/hypr/hyprlock.conf` | lock screen |
+| `.config/hypr/hyprpaper.conf`, `.config/hypr/set-wallpaper.sh` | wallpaper daemon and its on-login helper |
+| `.config/waybar/` | waybar config, `style.css`, logo |
+| `.config/rofi/config.rasi` | rofi launcher theme |
+| `.config/mako/config` | notification daemon |
+| `.config/kitty/` | terminal; colours come from `theme-colors.conf` |
+| `.config/starship/theme.toml` | shell prompt |
+| `.config/gtk-3.0/`, `.config/gtk-4.0/`, `.config/environment.d/` | GTK settings and dark-mode env |
+| `.zshrc`, `.bashrc` | shells: prompt, history, completion, aliases |
+| `.Xresources`, `.Xdefaults` | urxvt resources |
+| `.fehbg` | X11 wallpaper command |
+| `.local/bin/waybar-music` | waybar "now playing" module (playerctl) |
+| `.local/share/backgrounds/blackarch-arch-blood-moon.png` | wallpaper |
+| `.metadata/` | snapshot of the source machine: pacman packages, font families, xrandr |
+
+## Install
+
+```bash
+git clone https://github.com/nickczak/blackarch-dotfiles.git
+cd blackarch-dotfiles
+./install.sh --dry-run   # show what would be linked
+./install.sh             # link everything into $HOME
+```
+
+`install.sh` links each file to the same relative path under `$HOME`, so existing
+directories such as `~/.config` stay real directories and only the config files
+inside them become symlinks. Anything already in the way is moved to
+`~/.dotfiles-backup/<timestamp>/` before it is replaced, and re-running skips
+links that already point here. `.git`, `.gitignore`, `README.md` and the script
+itself are not linked.
+
+### Starting a session
+
+- **X11 / i3** — `startx`. `.xinitrc` execs i3, which reads
+  `~/.config/i3/config` automatically.
+- **Wayland / Hyprland** — choose the Hyprland session in SDDM.
+  `hyprland.lua` autostarts `set-wallpaper.sh`, `waybar` and `mako`.
+
+## Packages
+
+```bash
+sudo pacman -S --needed \
+  i3-wm i3status i3lock i3blocks \
+  hyprland hyprpaper hyprlock hypridle \
+  sddm xorg-server xorg-xinit xorg-xrdb xorg-xrandr xorg-setxkbmap \
+  xorg-xbacklight xorg-xkbcomp xorg-xmodmap xorg-xprop xorg-xauth \
+  xorg-xwayland xorgproto xterm xf86-input-libinput qt6-wayland \
+  kitty rofi mako waybar starship feh \
+  terminus-font ttf-dejavu ttf-liberation \
+  playerctl jq grim slurp python-gobject \
+  polkit udisks2 networkmanager bluez bluez-utils \
+  pipewire pipewire-pulse wireplumber brightnessctl \
+  thunar firefox scrot zsh brave-bin
+```
+
+`dolphin` is bound to `SUPER+E` in the Hyprland config but is not part of the
+captured package set, so install it separately if you want that bind to work.
+
+## Fonts
+
+The whole rice is set in **xos4 Terminus**, provided by the `terminus-font`
+package (`xos4 Terminus`, `Terminus`, `Terminus (TTF)` families):
+
+- i3 title font `pango:xos4 Terminus bold 8`, bar font `pango:xos4 Terminus 8`
+- rofi `xos4 Terminus 12`, mako `xos4 Terminus 9`, kitty `xos4 Terminus 11`
+- waybar `"xos4 Terminus", monospace` in `style.css`
+- urxvt `xft:xos4 Terminus:size=12` in `.Xresources`
+
+Install `terminus-font`, then refresh the cache with `fc-cache -fv`. Without it
+these tools silently fall back to a default monospace font; the i3 config keeps
+commented `DejaVu Sans Mono` alternatives.
+
+## Notes
+
+- Gaps are built into i3 (4.22+), so `i3-gaps` is not needed.
+- The Hyprland side hardcodes `/home/martini/...`: the wallpaper path in
+  `set-wallpaper.sh`, its autostart entry, and the screenshot bind that saves to
+  `~/Pictures/screenshots`. Update those paths if your username differs.
+- `set-wallpaper.sh` needs `hyprpaper`, `hyprctl` and `jq`.
+- `waybar/config.jsonc` is Hyprland-specific (`hyprland/workspaces`,
+  `hyprland/window`); the i3 session uses the i3bar + i3status bar configured in
+  the i3 config instead.
+- The i3 config has no `exec` autostart lines apart from the `i3-config-wizard`
+  line at the bottom, which exits because `~/.config/i3/config` now exists. So X11
+  comes up without a wallpaper or notification daemon: run `~/.fehbg` per session
+  and start `mako` yourself, or add `exec --no-startup-id` lines to the config.
+- `~/.local/bin/waybar-music` is a Python 3 script that shells out to
+  `playerctl`.
+- `.metadata/` records the machine the files were captured from
+  (`pacman -Q`, font families, `xrandr`); it is reference material, not
+  something that gets installed.

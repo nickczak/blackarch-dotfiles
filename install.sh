@@ -16,7 +16,7 @@ ts="$(date +%Y%m%d-%H%M%S)"
 backup_dir="${dest}/.dotfiles-backup/${ts}"
 
 # Repo housekeeping that must not be linked into $HOME.
-skip=(.git .freebuff .gitignore install.sh)
+skip=(.git .freebuff .gitignore README.md install.sh)
 
 usage() {
   cat <<'EOF'
