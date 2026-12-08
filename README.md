@@ -1,6 +1,6 @@
 # BlackArch Dotfiles
 
-A blue-on-black desktop setup for Hyprland and i3.
+A desktop setup for Hyprland and i3.
 
 ![BlackArch desktop](docs/rice.png)
 
