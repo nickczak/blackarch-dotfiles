@@ -29,7 +29,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu        = "rofi -show drun"
 
 
@@ -48,9 +48,10 @@ local menu        = "rofi -show drun"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("/home/martini/.config/hypr/set-wallpaper.sh")
+    hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/set-wallpaper.sh")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
 end)
 
 
@@ -273,13 +274,13 @@ local mainMod = "SUPER" -- Impasto-style: SUPER opens/acts on the focused window
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("brave"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd("hyprctl dispatch killactive"))
 hl.bind(mainMod .. " + X", hl.dsp.exit())
 hl.bind(mainMod .. " + SHIFT + X", hl.dsp.exit())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("mkdir -p ~/Pictures/screenshots && region=$(slurp) && [ -n \"$region\" ] || exit 0; tmp=$(mktemp --suffix=.png) && grim -g \"$region\" \"$tmp\" && python3 -c 'import gi; gi.require_version(\"Gtk\", \"3.0\"); from gi.repository import Gtk; d=Gtk.FileChooserDialog(title=\"Save Screenshot\", action=Gtk.FileChooserAction.SAVE); d.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_SAVE, Gtk.ResponseType.ACCEPT); d.set_current_folder(\"/home/martini/Pictures/screenshots\"); d.set_current_name(\"screenshot-\" + __import__(\"datetime\").datetime.now().strftime(\"%Y%m%d-%H%M%S\") + \".png\"); f=Gtk.FileFilter(); f.set_name(\"PNG images\"); f.add_mime_type(\"image/png\"); d.add_filter(f); r=d.run(); p=d.get_filename() if r == Gtk.ResponseType.ACCEPT else None; d.destroy(); import shutil, sys; shutil.move(sys.argv[1], p) if p else None' \"$tmp\"; rm -f \"$tmp\""))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("mkdir -p ~/Pictures/screenshots && region=$(slurp) && [ -n \"$region\" ] || exit 0; tmp=$(mktemp --suffix=.png) && grim -g \"$region\" \"$tmp\" && python3 -c 'import gi; gi.require_version(\"Gtk\", \"3.0\"); from gi.repository import Gtk; d=Gtk.FileChooserDialog(title=\"Save Screenshot\", action=Gtk.FileChooserAction.SAVE); d.add_buttons(Gtk.STOCK_CANCEL, Gtk.ResponseType.CANCEL, Gtk.STOCK_SAVE, Gtk.ResponseType.ACCEPT); d.set_current_folder(\"" .. os.getenv("HOME") .. "/Pictures/screenshots" .. "\"); d.set_current_name(\"screenshot-\" + __import__(\"datetime\").datetime.now().strftime(\"%Y%m%d-%H%M%S\") + \".png\"); f=Gtk.FileFilter(); f.set_name(\"PNG images\"); f.add_mime_type(\"image/png\"); d.add_filter(f); r=d.run(); p=d.get_filename() if r == Gtk.ResponseType.ACCEPT else None; d.destroy(); import shutil, sys; shutil.move(sys.argv[1], p) if p else None' \"$tmp\"; rm -f \"$tmp\""))
 hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())

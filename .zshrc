@@ -58,7 +58,6 @@ bindkey '^[[1;5C' forward-word                                  #
 bindkey '^H' backward-kill-word                                 # delete previous word with ctrl+backspace
 bindkey '^[[Z' undo                                             # Shift+tab undo last action
 
-export LD_PRELOAD=""
 export EDITOR="vim"
 export PATH="$HOME/bin:/usr/lib/ccache/bin/:/sbin:/usr/bin:/usr/sbin:/usr/local/bin:/usr/local/sbin:/opt/bin:/usr/bin/core_perl:/usr/games/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
@@ -66,10 +65,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # alias
 alias c="clear"
 alias cd..="cd .."
-alias curl="curl --user-agent 'noleak'"
 alias l="ls -ahls --color=auto"
 alias r="reset"
-alias shred="shred -zf"
 alias sl="ls --color=auto"
 alias vi="vim"
 alias ls="ls --color=auto"
@@ -78,7 +75,7 @@ alias vdir="vdir --color=auto"
 alias grep="grep --color=auto"
 alias fgrep="fgrep --color=auto"
 alias egrep="egrep --color=auto"
-alias wget="wget -c --user-agent 'noleak'"
+alias wget="wget -c"
 alias dd="dd status=progress"
 alias cp="cp -i"                          # confirm before overwriting something
 alias rm="rm -i"

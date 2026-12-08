@@ -37,7 +37,7 @@ set $right semicolon
 floating_modifier $modkey
 
 # start a terminal
-bindsym $modkey+Return exec --no-startup-id i3-sensible-terminal
+bindsym $modkey+Return exec --no-startup-id kitty
 
 # kill focused window
 bindsym $modkey+Shift+q kill
@@ -151,25 +151,25 @@ bindsym $modkey+minus scratchpad show
 #set $xcolor7 #707880
 #set $xcolor15 #c5c8c6
 # blue theme
-set $xforeground #c5c8c6
-set $xbackground #1d1f21
-set $xcursor #c5c8c6
-set $xcolor0 #0d3264
-set $xcolor8 #373b41
-set $xcolor1 #467ecb
-set $xcolor9 #cc6666
-set $xcolor2 #8c9440
-set $xcolor10 #b5bd68
-set $xcolor3 #de935f
-set $xcolor11 #f0c674
-set $xcolor4 #5f819d
-set $xcolor12 #81a2be
-set $xcolor5 #85678f
-set $xcolor13 #b294bb
-set $xcolor6 #6298e0
-set $xcolor14 #8abeb7
-set $xcolor7 #707880
-set $xcolor15 #c5c8c6
+set $xforeground #f0e9ea
+set $xbackground #0a0a0b
+set $xcursor #ffffff
+set $xcolor0 #120407
+set $xcolor8 #64101b
+set $xcolor1 #ff3448
+set $xcolor9 #ff5264
+set $xcolor2 #a6c978
+set $xcolor10 #c5df99
+set $xcolor3 #e9b872
+set $xcolor11 #f0cb8d
+set $xcolor4 #d76d7b
+set $xcolor12 #f08a96
+set $xcolor5 #c887b9
+set $xcolor13 #dfa3d1
+set $xcolor6 #78bfc0
+set $xcolor14 #93d7d7
+set $xcolor7 #d8cdd0
+set $xcolor15 #f0e9ea
 
 # Colors
 # Class                 border          backgr      text            indic
@@ -303,7 +303,7 @@ workspace_auto_back_and_forth yes
 force_display_urgency_hint 500 ms
 
 # Locker configuration
-set $Locker i3lock -d -c $black0 -f
+set $Locker i3lock -d -c $xcolor0 -f
 
 set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (Shift+s) shutdown, (b) off-screen
 mode "$mode_system" {
@@ -370,14 +370,3 @@ mode "$mode_gaps_outer" {
     bindsym Return mode "default"
     bindsym Escape mode "default"
 }
-
-######################################################################
-# automatically start i3-config-wizard to offer the user to create a
-# keysym-based config which used their favorite modifier (alt or windows)
-#
-# i3-config-wizard will not launch if there already is a config file
-# in ~/.i3/config.
-#
-# Please remove the following exec line:
-#######################################################################
-exec --no-startup-id i3-config-wizard

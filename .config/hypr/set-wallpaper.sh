@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-wallpaper=/home/martini/.local/share/backgrounds/blackarch-arch-blood-moon.png
+wallpaper="${HOME}/.local/share/backgrounds/blackarch-arch-blood-moon.png"
 
 # Start Hyprpaper if it is not already running.
 if ! pgrep -x hyprpaper >/dev/null 2>&1; then

@@ -3,9 +3,10 @@
 #
 # Usage: ./install.sh [--dry-run]
 #
-# Every file in this repository is linked to the same relative path under
-# $HOME, creating parent directories as needed. Files already in the way are
-# moved to ~/.dotfiles-backup/<timestamp>/ first, and re-running is safe:
+# Config files are linked to the same relative path under $HOME, creating
+# parent directories as needed. Docs, package lists and metadata are skipped.
+# Files already in the way are moved to ~/.dotfiles-backup/<timestamp>/ first,
+# and re-running is safe:
 # links that already point here are left untouched.
 set -euo pipefail
 
@@ -16,7 +17,7 @@ ts="$(date +%Y%m%d-%H%M%S)"
 backup_dir="${dest}/.dotfiles-backup/${ts}"
 
 # Repo housekeeping that must not be linked into $HOME.
-skip=(.git .freebuff .gitignore README.md install.sh)
+skip=(.git .freebuff .gitignore README.md install.sh docs packages .metadata)
 
 usage() {
   cat <<'EOF'

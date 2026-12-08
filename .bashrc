@@ -33,13 +33,9 @@ case $- in *i*)
   fi
 ;; esac
 
-export LD_PRELOAD=""
 export EDITOR="vim"
 
 # alias
 alias ls="ls --color"
 alias vi="vim"
-alias shred="shred -zf"
 #alias python="python2"
-alias wget="wget -U 'noleak'"
-alias curl="curl --user-agent 'noleak'"

@@ -1,0 +1,11 @@
+i3-wm
+i3status
+i3lock
+feh
+xorg-server
+xorg-xinit
+xorg-xrdb
+kitty
+rofi
+terminus-font
+xdg-utils
