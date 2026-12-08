@@ -20,5 +20,4 @@ pipewire-pulse
 wireplumber
 polkit
 thunar
-firefox
 xdg-utils

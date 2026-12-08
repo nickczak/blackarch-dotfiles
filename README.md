@@ -21,6 +21,10 @@ sudo pacman -S --needed $(cat packages/hyprland.txt) # Hyprland
 The installer backs up files it replaces to `~/.dotfiles-backup/`. It does not
 install packages. Optional dependencies are listed in `packages/`.
 
+Hyprland uses Brave for **Super + B**. Install `brave-bin` from the CachyOS
+repository or the AUR on Arch. Use **Super + Shift + F** to maximize or restore
+the focused window. **Super + F** toggles fullscreen.
+
 ## Cursor, wallpaper, and local overrides
 
 Install the WhiteSur XCursor theme as `WhiteSur-cursors` under
