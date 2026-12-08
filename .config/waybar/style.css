@@ -1,5 +1,5 @@
 * {
-  font-family: "xos4 Terminus", monospace;
+  font-family: "Terminus", monospace;
   font-size: 14px;
   min-height: 0;
   border: none;
@@ -8,8 +8,8 @@
 
 window#waybar {
   background: rgba(0, 0, 0, 0.90);
-  color: #f0e9ea;
-  border-bottom: 1px solid #ff3448;
+  color: #e8efff;
+  border-bottom: 1px solid #438cff;
 }
 
 #workspaces,
@@ -25,26 +25,26 @@ window#waybar {
 #tray {
   margin: 3px 2px;
   padding: 5px 9px;
-  background: rgba(18, 4, 7, 0.88);
-  color: #d8cdd0;
-  border: 1px solid rgba(100, 14, 27, 0.65);
+  background: rgba(12, 20, 33, 0.88);
+  color: #c3cee1;
+  border: 1px solid rgba(39, 70, 117, 0.65);
 }
 
 #workspaces { padding: 0 5px; }
 #custom-brand {
-  color: #ff4658;
+  color: #5a99ff;
   font-weight: bold;
   padding: 0 6px;
 }
 #workspaces button {
   padding: 0 9px;
-  color: #a89498;
+  color: #95a6bf;
   background: transparent;
   border-bottom: 1px solid transparent;
 }
 #workspaces button.active {
-  color: #ff5264;
-  border-bottom-color: #ff3448;
+  color: #75aaff;
+  border-bottom-color: #438cff;
 }
 #workspaces button.urgent,
 #battery.warning,
@@ -58,13 +58,13 @@ window#waybar {
 #pulseaudio:hover,
 #custom-music:hover,
 #battery:hover {
-  color: #fff1f2;
-  background: rgba(255, 52, 72, 0.22);
-  border-color: rgba(255, 70, 88, 0.85);
+  color: #eff5ff;
+  background: rgba(67, 140, 255, 0.22);
+  border-color: rgba(90, 153, 255, 0.85);
 }
-#window { color: #c9b8bc; }
-#clock { color: #ff5264; }
-#cpu, #memory, #network, #pulseaudio, #battery { color: #e0d3d6; }
-#custom-music.playing { color: #ff5264; }
-#custom-music.paused { color: #a89498; }
+#window { color: #b6c6df; }
+#clock { color: #75aaff; }
+#cpu, #memory, #network, #pulseaudio, #battery { color: #cbd7ec; }
+#custom-music.playing { color: #75aaff; }
+#custom-music.paused { color: #95a6bf; }
 #tray { padding-right: 5px; }

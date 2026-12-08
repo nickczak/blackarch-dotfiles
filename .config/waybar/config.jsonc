@@ -13,8 +13,9 @@
     "persistent-workspaces": {"*": 5}
   },
   "custom/brand": {
-    "format": "BlackArch",
-    "exec": "printf 'BlackArch'",
+    "format": "{text}",
+    "exec": "$HOME/.local/bin/desktop-os-name",
+    "escape": true,
     "interval": "once",
     "tooltip": false
   },

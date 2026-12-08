@@ -1,9 +1,9 @@
-font=xos4 Terminus 9
+font=Terminus 9
 anchor=top-center
-background-color=#15141b
-text-color=#edecee
-border-color=#ff6767
-progress-color=over #ff6767
+background-color=#0d1320
+text-color=#e8efff
+border-color=#5a99ff
+progress-color=over #5a99ff
 border-size=2
 border-radius=3
 width=340

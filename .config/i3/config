@@ -151,25 +151,25 @@ bindsym $modkey+minus scratchpad show
 #set $xcolor7 #707880
 #set $xcolor15 #c5c8c6
 # blue theme
-set $xforeground #f0e9ea
-set $xbackground #0a0a0b
+set $xforeground #e8efff
+set $xbackground #08090c
 set $xcursor #ffffff
-set $xcolor0 #120407
-set $xcolor8 #64101b
+set $xcolor0 #0c1421
+set $xcolor8 #233d69
 set $xcolor1 #ff3448
 set $xcolor9 #ff5264
 set $xcolor2 #a6c978
 set $xcolor10 #c5df99
 set $xcolor3 #e9b872
 set $xcolor11 #f0cb8d
-set $xcolor4 #d76d7b
-set $xcolor12 #f08a96
+set $xcolor4 #548fff
+set $xcolor12 #9cc4ff
 set $xcolor5 #c887b9
 set $xcolor13 #dfa3d1
 set $xcolor6 #78bfc0
 set $xcolor14 #93d7d7
-set $xcolor7 #d8cdd0
-set $xcolor15 #f0e9ea
+set $xcolor7 #c3cee1
+set $xcolor15 #e8efff
 
 # Colors
 # Class                 border          backgr      text            indic

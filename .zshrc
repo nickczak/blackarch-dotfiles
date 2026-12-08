@@ -9,8 +9,8 @@ if (( ${terminfo[colors]:-8} >= 16 )); then
 else
   _ba_at="%{$fg[grey]%}%B@%b"
 fi
-PS1="%{$fg[red]%}%B[%b%{$fg[white]%}%n${_ba_at}%{$fg[white]%}%m%{$fg[red]%}%B]-%b%{$fg[red]%}%B[%b%{$fg[white]%}%~%{$fg[red]%}%B]%b
-%{$fg[red]%}%B>>>%b%{$reset_color%} "
+PS1="%{$fg[blue]%}%B[%b%{$fg[white]%}%n${_ba_at}%{$fg[white]%}%m%{$fg[blue]%}%B]-%b%{$fg[blue]%}%B[%b%{$fg[white]%}%~%{$fg[blue]%}%B]%b
+%{$fg[blue]%}%B>>>%b%{$reset_color%} "
 unset _ba_at
 
 # ZSH history file

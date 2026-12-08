@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
-wallpaper="${HOME}/.local/share/backgrounds/blackarch-arch-blood-moon.png"
+wallpaper="${HOME}/Pictures/Backgrounds/CacheyOS Neon Noir Hacker.png"
+if [ ! -r "$wallpaper" ]; then
+    wallpaper="$HOME/.local/share/backgrounds/blackarch-arch-blood-moon.png"
+fi
 
 # Start Hyprpaper if it is not already running.
 if ! pgrep -x hyprpaper >/dev/null 2>&1; then

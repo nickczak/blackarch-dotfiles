@@ -1,0 +1,7 @@
+#!/bin/sh
+if [ -r /etc/os-release ]; then
+    . /etc/os-release
+elif [ -r /usr/lib/os-release ]; then
+    . /usr/lib/os-release
+fi
+printf '%s\n' "${PRETTY_NAME:-${NAME:-Linux}}"

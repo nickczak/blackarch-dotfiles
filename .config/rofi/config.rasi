@@ -8,12 +8,12 @@ configuration {
 }
 
 * {
-    bg: #0a0709;
-    bg-alt: #120407;
-    fg: #f0e9ea;
-    fg-muted: #a89498;
-    accent: #ff4658;
-    border: #64131b;
+    bg: #080b11;
+    bg-alt: #0c1421;
+    fg: #e8efff;
+    fg-muted: #95a6bf;
+    accent: #5a99ff;
+    border: #274675;
     background-color: @bg;
     text-color: @fg;
 }
@@ -73,12 +73,12 @@ element normal {
 }
 
 element alternate {
-    background-color: #100609;
+    background-color: #0b101a;
 }
 
 element selected {
-    background-color: #280a10;
-    text-color: #fff1f2;
+    background-color: #142746;
+    text-color: #eff5ff;
     border: 1px;
     border-color: @accent;
 }

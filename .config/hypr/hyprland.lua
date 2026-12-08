@@ -48,6 +48,7 @@ local menu        = "rofi -show drun"
 --   hl.exec_cmd("waybar & hyprpaper & firefox")
 -- end)
 hl.on("hyprland.start", function ()
+    hl.exec_cmd("gsettings set org.gnome.desktop.interface cursor-theme WhiteSur-cursors && gsettings set org.gnome.desktop.interface cursor-size 24")
     hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/set-wallpaper.sh")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mako")
@@ -61,9 +62,9 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
-hl.env("XCURSOR_THEME", "Adwaita")
-hl.env("XCURSOR_SIZE", "18")
-hl.env("HYPRCURSOR_SIZE", "18")
+hl.env("XCURSOR_THEME", "WhiteSur-cursors")
+hl.env("XCURSOR_SIZE", "24")
+hl.config({ cursor = { enable_hyprcursor = false } })
 
 
 -----------------------
@@ -98,8 +99,8 @@ hl.config({
         border_size = 1,
 
         col = {
-            active_border   = { colors = {"rgba(ff1744ee)", "rgba(8a1025ee)"}, angle = 45 },
-            inactive_border = "rgba(49323aaa)",
+            active_border   = { colors = {"rgba(438cffee)", "rgba(234f9cee)"}, angle = 45 },
+            inactive_border = "rgba(253247aa)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -162,9 +163,7 @@ hl.animation({ leaf = "layersIn",      enabled = true,  speed = 4,    bezier = "
 hl.animation({ leaf = "layersOut",     enabled = true,  speed = 1.5,  bezier = "linear",       style = "fade" })
 hl.animation({ leaf = "fadeLayersIn",  enabled = true,  speed = 1.79, bezier = "almostLinear" })
 hl.animation({ leaf = "fadeLayersOut", enabled = true,  speed = 1.39, bezier = "almostLinear" })
-hl.animation({ leaf = "workspaces",    enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesIn",  enabled = true,  speed = 1.21, bezier = "almostLinear", style = "fade" })
-hl.animation({ leaf = "workspacesOut", enabled = true,  speed = 1.94, bezier = "almostLinear", style = "fade" })
+hl.animation({ leaf = "workspaces",    enabled = true,  speed = 2.5,  bezier = "easeInOutCubic", style = "slide" })
 hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "quick" })
 
 -- Ref https://wiki.hypr.land/configuring/core/rules/workspace-rules/
@@ -382,3 +381,11 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Optional machine-specific overrides, kept outside this checkout.
+local localConfig = (os.getenv("XDG_CONFIG_HOME") or (os.getenv("HOME") .. "/.config")) .. "/hypr/local.lua"
+local localFile = io.open(localConfig, "r")
+if localFile then
+    localFile:close()
+    dofile(localConfig)
+end

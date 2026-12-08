@@ -1,6 +1,6 @@
 # BlackArch Dotfiles
 
-A red-on-black desktop setup for Hyprland and i3.
+A blue-on-black desktop setup for Hyprland and i3.
 
 ![BlackArch desktop](docs/rice.png)
 
@@ -20,6 +20,18 @@ sudo pacman -S --needed $(cat packages/hyprland.txt) # Hyprland
 
 The installer backs up files it replaces to `~/.dotfiles-backup/`. It does not
 install packages. Optional dependencies are listed in `packages/`.
+
+## Cursor, wallpaper, and local overrides
+
+Install the WhiteSur XCursor theme as `WhiteSur-cursors` under
+`~/.local/share/icons/` to use the configured pointer.
+
+The wallpaper scripts prefer `~/Pictures/Backgrounds/CacheyOS Neon Noir Hacker.png`
+when it exists and otherwise use the bundled wallpaper.
+
+Put machine-specific Hyprland settings in `~/.config/hypr/local.lua`. For
+example, use `hl.config({ input = { sensitivity = -0.25 } })` to slow the
+pointer on one machine.
 
 ## Customize colors
 
