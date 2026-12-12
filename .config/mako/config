@@ -1,9 +1,9 @@
 font=Terminus 9
 anchor=top-center
-background-color=#0d1320
-text-color=#e8efff
-border-color=#5a99ff
-progress-color=over #5a99ff
+background-color=#120b0d
+text-color=#f0e8e8
+border-color=#ff4656
+progress-color=over #ff4656
 border-size=2
 border-radius=3
 width=340

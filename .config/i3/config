@@ -129,55 +129,34 @@ bindsym $modkey+minus scratchpad show
 #set_from_resource $xcolor7 color7
 #set_from_resource $xcolor15 color15
 
-# Manual color settings.
-# red theme
-#set $xforeground #c5c8c6
-#set $xbackground #1d1f21
-#set $xcursor #c5c8c6
-#set $xcolor0 #282a2e
-#set $xcolor8 #373b41
-#set $xcolor1 #a54242
-#set $xcolor9 #cc6666
-#set $xcolor2 #8c9440
-#set $xcolor10 #b5bd68
-#set $xcolor3 #de935f
-#set $xcolor11 #f0c674
-#set $xcolor4 #5f819d
-#set $xcolor12 #81a2be
-#set $xcolor5 #85678f
-#set $xcolor13 #b294bb
-#set $xcolor6 #5e8d87
-#set $xcolor14 #8abeb7
-#set $xcolor7 #707880
-#set $xcolor15 #c5c8c6
-# blue theme
-set $xforeground #e8efff
+# Black and red theme.
+set $xforeground #f0e8e8
 set $xbackground #08090c
 set $xcursor #ffffff
-set $xcolor0 #0c1421
-set $xcolor8 #233d69
+set $xcolor0 #130d0f
+set $xcolor8 #3a151b
 set $xcolor1 #ff3448
-set $xcolor9 #ff5264
+set $xcolor9 #ff6572
 set $xcolor2 #a6c978
 set $xcolor10 #c5df99
 set $xcolor3 #e9b872
 set $xcolor11 #f0cb8d
-set $xcolor4 #548fff
-set $xcolor12 #9cc4ff
+set $xcolor4 #a33440
+set $xcolor12 #ff7b85
 set $xcolor5 #c887b9
 set $xcolor13 #dfa3d1
-set $xcolor6 #78bfc0
-set $xcolor14 #93d7d7
-set $xcolor7 #c3cee1
-set $xcolor15 #e8efff
+set $xcolor6 #78666a
+set $xcolor14 #bdaeb0
+set $xcolor7 #d4c7c8
+set $xcolor15 #f0e8e8
 
 # Colors
 # Class                 border          backgr      text            indic
-client.focused          $xcolor6       $xcolor1     $xbackground   $xcolor7
-client.focused_inactive $xcolor6       $xcolor0     $xcolor14
-client.unfocused        $xcolor6       $xcolor0     $xcolor14
-client.urgent           $xbackground   $xcolor9     $xbackground
-client.placeholder      $xcolor7       $xcolor7     $xcolor14
+client.focused          $xcolor1       $xcolor0     $xforeground   $xcolor9       $xcolor1
+client.focused_inactive $xcolor8       $xcolor0     $xcolor7       $xcolor8       $xcolor8
+client.unfocused        $xcolor8       $xcolor0     $xcolor7       $xcolor8       $xcolor8
+client.urgent           $xbackground   $xcolor9     $xbackground  $xcolor9       $xcolor9
+client.placeholder      $xcolor7       $xcolor0     $xcolor14      $xcolor8       $xcolor8
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.

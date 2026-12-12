@@ -8,8 +8,8 @@
 
 window#waybar {
   background: rgba(0, 0, 0, 0.90);
-  color: #e8efff;
-  border-bottom: 1px solid #438cff;
+  color: #f0e8e8;
+  border-bottom: 1px solid #ff3448;
 }
 
 #workspaces,
@@ -25,26 +25,26 @@ window#waybar {
 #tray {
   margin: 3px 2px;
   padding: 5px 9px;
-  background: rgba(12, 20, 33, 0.88);
-  color: #c3cee1;
-  border: 1px solid rgba(39, 70, 117, 0.65);
+  background: rgba(24, 10, 13, 0.88);
+  color: #d4c7c8;
+  border: 1px solid rgba(70, 20, 29, 0.65);
 }
 
 #workspaces { padding: 0 5px; }
 #custom-brand {
-  color: #5a99ff;
+  color: #ff5362;
   font-weight: bold;
   padding: 0 6px;
 }
 #workspaces button {
   padding: 0 9px;
-  color: #95a6bf;
+  color: #b3a4a6;
   background: transparent;
   border-bottom: 1px solid transparent;
 }
 #workspaces button.active {
-  color: #75aaff;
-  border-bottom-color: #438cff;
+  color: #ff6d78;
+  border-bottom-color: #ff3448;
 }
 #workspaces button.urgent,
 #battery.warning,
@@ -58,13 +58,13 @@ window#waybar {
 #pulseaudio:hover,
 #custom-music:hover,
 #battery:hover {
-  color: #eff5ff;
-  background: rgba(67, 140, 255, 0.22);
-  border-color: rgba(90, 153, 255, 0.85);
+  color: #fff4f4;
+  background: rgba(255, 52, 72, 0.18);
+  border-color: rgba(255, 82, 100, 0.78);
 }
-#window { color: #b6c6df; }
-#clock { color: #75aaff; }
-#cpu, #memory, #network, #pulseaudio, #battery { color: #cbd7ec; }
-#custom-music.playing { color: #75aaff; }
-#custom-music.paused { color: #95a6bf; }
+#window { color: #c8b7b9; }
+#clock { color: #ff6d78; }
+#cpu, #memory, #network, #pulseaudio, #battery { color: #ded1d2; }
+#custom-music.playing { color: #ff6d78; }
+#custom-music.paused { color: #b3a4a6; }
 #tray { padding-right: 5px; }
